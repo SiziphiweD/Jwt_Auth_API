@@ -1,0 +1,269 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>JwtAuthAPI</name>
+    </assembly>
+    <members>
+        <member name="T:JwtAuthAPI.Controllers.AuthController">
+            <summary>
+            Controller for handling user authentication operations
+            </summary>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.AuthController.#ctor(JwtAuthAPI.Data.AppDbContext,JwtAuthAPI.Services.JwtService)">
+            <summary>
+            Initializes a new instance of the AuthController
+            </summary>
+            <param name="context">Database context</param>
+            <param name="jwtService">JWT service for token generation</param>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.AuthController.Register(JwtAuthAPI.DTOs.RegisterDto)">
+            <summary>
+            Register a new user
+            </summary>
+            <param name="dto">User registration information</param>
+            <returns>JWT token upon successful registration</returns>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.AuthController.Login(JwtAuthAPI.DTOs.LoginDto)">
+            <summary>
+            Login with email and password
+            </summary>
+            <param name="dto">Login credentials</param>
+            <returns>JWT token upon successful login</returns>
+        </member>
+        <member name="T:JwtAuthAPI.Controllers.UserController">
+            <summary>
+            Controller for managing users (requires authentication)
+            </summary>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.UserController.#ctor(JwtAuthAPI.Data.AppDbContext)">
+            <summary>
+            Initializes a new instance of the UserController
+            </summary>
+            <param name="context">Database context</param>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.UserController.CreateUser(JwtAuthAPI.DTOs.CreateUserDto)">
+            <summary>
+            Create a new user (requires authentication)
+            </summary>
+            <param name="dto">User information to create</param>
+            <returns>Success message</returns>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.UserController.UpdateUser(System.Int32,JwtAuthAPI.DTOs.UpdateUserDto)">
+            <summary>
+            Update a user (requires authentication)
+            </summary>
+            <param name="id">User ID to update</param>
+            <param name="dto">Updated user information</param>
+            <returns>Success message</returns>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.UserController.GetAllUsers">
+            <summary>
+            Get all users (requires authentication)
+            </summary>
+            <returns>List of all users</returns>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.UserController.GetMyUsers">
+            <summary>
+            Get all users created by the logged-in user (requires authentication)
+            </summary>
+            <returns>List of users</returns>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.UserController.GetUser(System.Int32)">
+            <summary>
+            Get a single user by ID (requires authentication)
+            </summary>
+            <param name="id">User ID</param>
+            <returns>User information</returns>
+        </member>
+        <member name="M:JwtAuthAPI.Controllers.UserController.DeleteUser(System.Int32)">
+            <summary>
+            Delete a user (requires authentication)
+            </summary>
+            <param name="id">User ID to delete</param>
+            <returns>Success message</returns>
+        </member>
+        <member name="T:JwtAuthAPI.Data.AppDbContext">
+            <summary>
+            Database context for the JWT Authentication API
+            </summary>
+        </member>
+        <member name="M:JwtAuthAPI.Data.AppDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{JwtAuthAPI.Data.AppDbContext})">
+            <summary>
+            Initializes a new instance of the AppDbContext
+            </summary>
+            <param name="options">Database context options</param>
+        </member>
+        <member name="P:JwtAuthAPI.Data.AppDbContext.Users">
+            <summary>
+            Gets or sets the Users database set
+            </summary>
+        </member>
+        <member name="T:JwtAuthAPI.DTOs.CreateUserDto">
+            <summary>
+            Data transfer object for creating a new user
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.CreateUserDto.FirstName">
+            <summary>
+            User's first name
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.CreateUserDto.LastName">
+            <summary>
+            User's last name
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.CreateUserDto.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.CreateUserDto.Password">
+            <summary>
+            User's password
+            </summary>
+        </member>
+        <member name="T:JwtAuthAPI.DTOs.LoginDto">
+            <summary>
+            Data transfer object for user login
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.LoginDto.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.LoginDto.Password">
+            <summary>
+            User's password
+            </summary>
+        </member>
+        <member name="T:JwtAuthAPI.DTOs.RegisterDto">
+            <summary>
+            Data transfer object for user registration
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.RegisterDto.FirstName">
+            <summary>
+            User's first name
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.RegisterDto.LastName">
+            <summary>
+            User's last name
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.RegisterDto.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.RegisterDto.Password">
+            <summary>
+            User's password
+            </summary>
+        </member>
+        <member name="T:JwtAuthAPI.DTOs.UpdateUserDto">
+            <summary>
+            Data transfer object for updating user information
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.UpdateUserDto.FirstName">
+            <summary>
+            User's first name (optional)
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.UpdateUserDto.LastName">
+            <summary>
+            User's last name (optional)
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.DTOs.UpdateUserDto.Password">
+            <summary>
+            User's password (optional)
+            </summary>
+        </member>
+        <member name="T:JwtAuthAPI.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:JwtAuthAPI.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:JwtAuthAPI.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:JwtAuthAPI.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:JwtAuthAPI.Migrations.AddCreatedByIdToUser">
+            <inheritdoc />
+        </member>
+        <member name="M:JwtAuthAPI.Migrations.AddCreatedByIdToUser.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:JwtAuthAPI.Migrations.AddCreatedByIdToUser.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:JwtAuthAPI.Migrations.AddCreatedByIdToUser.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:JwtAuthAPI.Models.User">
+            <summary>
+            Represents a user in the system
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.Models.User.Id">
+            <summary>
+            Unique identifier for the user
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.Models.User.FirstName">
+            <summary>
+            User's first name
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.Models.User.LastName">
+            <summary>
+            User's last name
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.Models.User.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.Models.User.PasswordHash">
+            <summary>
+            Hashed password for the user
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.Models.User.CreatedById">
+            <summary>
+            ID of the user who created this user (for tracking purposes)
+            </summary>
+        </member>
+        <member name="P:JwtAuthAPI.Models.User.CreatedBy">
+            <summary>
+            Navigation property to the user who created this user
+            </summary>
+        </member>
+        <member name="T:JwtAuthAPI.Services.JwtService">
+            <summary>
+            Service for generating and managing JWT tokens
+            </summary>
+        </member>
+        <member name="M:JwtAuthAPI.Services.JwtService.#ctor(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Initializes a new instance of the JwtService
+            </summary>
+            <param name="config">Configuration containing JWT settings</param>
+        </member>
+        <member name="M:JwtAuthAPI.Services.JwtService.GenerateToken(JwtAuthAPI.Models.User)">
+            <summary>
+            Generates a JWT token for the specified user
+            </summary>
+            <param name="user">User for whom to generate the token</param>
+            <returns>JWT token string</returns>
+        </member>
+    </members>
+</doc>
